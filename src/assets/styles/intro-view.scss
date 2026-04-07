@@ -1,0 +1,601 @@
+// ======================== 介绍页样式 ========================
+// 用于 RAG / MCP-SKILL / AGENT 等介绍页面
+
+// === 变量 ===
+$intro-bg-primary: #0a0a1a;
+$intro-bg-secondary: #12122a;
+$intro-accent-cyan: #00d4ff;
+$intro-accent-purple: #8b5cf6;
+$intro-accent-pink: #ec4899;
+$intro-accent-green: #10b981;
+$intro-accent-orange: #f59e0b;
+$intro-text-primary: #f0f4f8;
+$intro-text-secondary: #94a3b8;
+$intro-glass-bg: rgba(255, 255, 255, 0.03);
+$intro-glass-border: rgba(255, 255, 255, 0.08);
+
+// ======================== 主容器 ========================
+.intro-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at top left, rgba($intro-accent-cyan, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba($intro-accent-purple, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, $intro-bg-primary 0%, $intro-bg-secondary 100%);
+}
+
+// ======================== Header ========================
+.intro-view__header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  background: $intro-glass-bg;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid $intro-glass-border;
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    background: linear-gradient(135deg, $intro-accent-cyan, $intro-accent-purple);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    .el-icon {
+      background: linear-gradient(135deg, $intro-accent-cyan, $intro-accent-purple);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: $intro-text-secondary;
+    font-size: 14px;
+  }
+
+  .el-tag {
+    border-radius: 8px;
+    font-weight: 500;
+  }
+}
+
+// ======================== Body ========================
+.intro-view__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px;
+
+  // 自定义滚动条
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba($intro-accent-cyan, 0.3);
+    border-radius: 3px;
+  }
+}
+
+// ======================== Section ========================
+.intro-view__section {
+  margin-bottom: 40px;
+
+  h2 {
+    margin: 0 0 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: $intro-text-primary;
+    padding-left: 12px;
+    border-left: 3px solid $intro-accent-cyan;
+  }
+}
+
+// ======================== 概念卡片 ========================
+.intro-view__concept {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.intro-view__concept-card {
+  flex: 1;
+  padding: 24px;
+  background: $intro-glass-bg;
+  border: 1px solid $intro-glass-border;
+  border-radius: 16px;
+  text-align: center;
+  will-change: transform, border-color, box-shadow;
+  transition: transform 0.2s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($intro-accent-cyan, 0.3);
+    box-shadow: 0 8px 32px rgba($intro-accent-cyan, 0.1);
+  }
+}
+
+.intro-view__concept-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba($intro-accent-cyan, 0.15), rgba($intro-accent-purple, 0.1));
+  color: $intro-accent-cyan;
+
+  .el-icon {
+    color: $intro-accent-cyan;
+  }
+}
+
+.intro-view__concept-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: $intro-text-primary;
+}
+
+.intro-view__concept-card p {
+  margin: 0;
+  font-size: 13px;
+  color: $intro-text-secondary;
+  line-height: 1.6;
+}
+
+.intro-view__concept-arrow {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  color: $intro-accent-cyan;
+  opacity: 0.5;
+}
+
+// ======================== 功能特性 ========================
+.intro-view__features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.intro-view__feature {
+  padding: 20px;
+  background: $intro-glass-bg;
+  border: 1px solid $intro-glass-border;
+  border-radius: 12px;
+  will-change: transform, border-color, background;
+
+  transition: transform 0.2s ease, border-color 0.15s ease, background 0.15s ease;
+
+  .el-icon {
+    margin-bottom: 12px;
+    color: $intro-accent-purple;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: $intro-text-primary;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: $intro-text-secondary;
+    line-height: 1.6;
+  }
+
+  &:hover {
+    border-color: rgba($intro-accent-purple, 0.3);
+    transform: translateY(-2px);
+  }
+}
+
+// ======================== 架构图 ========================
+.intro-view__arch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.intro-view__arch-layer {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+
+  &--tools {
+    flex-wrap: wrap;
+  }
+}
+
+.intro-view__arch-box {
+  padding: 16px 24px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 160px;
+
+  h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+    color: $intro-text-secondary;
+  }
+
+  &--client {
+    background: linear-gradient(135deg, rgba($intro-accent-cyan, 0.15), rgba($intro-accent-cyan, 0.05));
+    border: 1px solid rgba($intro-accent-cyan, 0.3);
+
+    h4 {
+      color: $intro-accent-cyan;
+    }
+  }
+
+  &--server {
+    background: linear-gradient(135deg, rgba($intro-accent-purple, 0.15), rgba($intro-accent-purple, 0.05));
+    border: 1px solid rgba($intro-accent-purple, 0.3);
+
+    h4 {
+      color: $intro-accent-purple;
+    }
+  }
+
+  &--tool {
+    background: $intro-glass-bg;
+    border: 1px solid $intro-glass-border;
+
+    h4 {
+      color: $intro-text-primary;
+    }
+  }
+}
+
+.intro-view__arch-connector {
+  font-size: 12px;
+  color: $intro-text-secondary;
+  letter-spacing: 2px;
+}
+
+// ======================== 工作流 ========================
+.intro-view__workflow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.intro-view__workflow-step {
+  flex: 1;
+  padding: 20px;
+  background: $intro-glass-bg;
+  border: 1px solid $intro-glass-border;
+  border-radius: 12px;
+  text-align: center;
+
+  h3 {
+    margin: 12px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: $intro-text-primary;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+    color: $intro-text-secondary;
+  }
+}
+
+.intro-view__workflow-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $intro-accent-cyan, $intro-accent-purple);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.intro-view__workflow-arrow {
+  display: flex;
+  align-items: center;
+  padding-top: 40px;
+  font-size: 20px;
+  color: $intro-accent-cyan;
+  opacity: 0.5;
+}
+
+// ======================== Agent 类型 ========================
+.intro-view__agent-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.intro-view__agent-type {
+  padding: 24px 20px;
+  background: $intro-glass-bg;
+  border: 1px solid $intro-glass-border;
+  border-radius: 12px;
+  text-align: center;
+  will-change: transform, border-color;
+  transition: transform 0.2s ease, border-color 0.15s ease;
+
+  .el-icon {
+    margin-bottom: 12px;
+    color: $intro-accent-green;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: $intro-text-primary;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+    color: $intro-text-secondary;
+    line-height: 1.5;
+  }
+
+  &:hover {
+    border-color: rgba($intro-accent-green, 0.3);
+    transform: translateY(-2px);
+  }
+}
+
+// ======================== Skills 列表 ========================
+.intro-view__skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.intro-view__skill {
+  padding: 16px;
+  background: $intro-glass-bg;
+  border: 1px solid $intro-glass-border;
+  border-radius: 10px;
+
+  code {
+    display: inline-block;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+    background: rgba($intro-accent-orange, 0.15);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    color: $intro-accent-orange;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: $intro-text-secondary;
+  }
+}
+
+// ======================== 开发路线 ========================
+.intro-view__roadmap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro-view__roadmap-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: $intro-glass-bg;
+  border-radius: 8px;
+  font-size: 14px;
+  color: $intro-text-secondary;
+
+  &--done {
+    color: $intro-text-primary;
+
+    .intro-view__roadmap-dot {
+      background: $intro-accent-green;
+      box-shadow: 0 0 8px rgba($intro-accent-green, 0.4);
+    }
+  }
+
+  &--progress {
+    color: $intro-text-primary;
+
+    .intro-view__roadmap-dot {
+      background: $intro-accent-orange;
+      box-shadow: 0 0 8px rgba($intro-accent-orange, 0.4);
+      animation: pulse 1.5s infinite;
+    }
+  }
+
+  &--pending {
+    .intro-view__roadmap-dot {
+      background: $intro-text-secondary;
+      opacity: 0.5;
+    }
+  }
+}
+
+.intro-view__roadmap-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+// ======================== 运行原理 ========================
+.intro-view__principle {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.intro-view__principle-block {
+  padding: 24px;
+  background: $intro-glass-bg;
+  border: 1px solid $intro-glass-border;
+  border-radius: 16px;
+}
+
+.intro-view__principle-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  .el-tag {
+    font-weight: 500;
+  }
+}
+
+.intro-view__principle-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: $intro-text-primary;
+}
+
+.intro-view__principle-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $intro-accent-cyan, $intro-accent-purple, transparent);
+  margin: 8px 0;
+}
+
+.intro-view__principle-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intro-view__principle-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  will-change: background, transform;
+  transition: background 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateX(4px);
+  }
+}
+
+.intro-view__principle-stage-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $intro-accent-cyan, $intro-accent-purple);
+  color: #020617;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.intro-view__principle-stage-content {
+  flex: 1;
+
+  h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: $intro-text-primary;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: $intro-text-secondary;
+    line-height: 1.7;
+  }
+}
+
+.intro-view__principle-arrow {
+  text-align: center;
+  font-size: 20px;
+  color: $intro-accent-cyan;
+  opacity: 0.6;
+  padding: 4px 0;
+}
+
+// ======================== 响应式 ========================
+@media (max-width: 768px) {
+  .intro-view__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .intro-view__concept {
+    flex-direction: column;
+  }
+
+  .intro-view__concept-arrow {
+    transform: rotate(90deg);
+    justify-content: center;
+  }
+
+  .intro-view__workflow {
+    flex-direction: column;
+  }
+
+  .intro-view__workflow-arrow {
+    transform: rotate(90deg);
+    justify-content: center;
+    padding: 0;
+  }
+
+  .intro-view__principle-block {
+    padding: 16px;
+  }
+
+  .intro-view__principle-stage {
+    padding: 12px 16px;
+  }
+}

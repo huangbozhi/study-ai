@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm ls:*)",
+      "Bash(node -e \"const icons = require\\('@element-plus/icons-vue'\\); console.log\\(Object.keys\\(icons\\).filter\\(k => k.toLowerCase\\(\\).includes\\('search'\\) || k.toLowerCase\\(\\).includes\\('document'\\) || k.toLowerCase\\(\\).includes\\('collection'\\) || k.toLowerCase\\(\\).includes\\('connection'\\)\\).join\\(', '\\)\\)\")",
+      "Bash(node -e \"const icons = require\\('@element-plus/icons-vue'\\); const needed = ['ChatLineRound', 'Connection', 'Collection', 'SetUp', 'UserFilled', 'Setting', 'HomeFilled', 'InfoFilled', 'Tools', 'ChatDotRound', 'Refresh', 'Share', 'Timer', 'RefreshRight', 'List', 'User', 'Search', 'Document', 'Link', 'Lock']; const missing = needed.filter\\(n => !icons[n]\\); if \\(missing.length\\) { console.log\\('Missing icons:', missing.join\\(', '\\)\\); } else { console.log\\('All icons exist!'\\); }\")",
+      "Bash(node -e \"const icons = require\\('@element-plus/icons-vue'\\); console.log\\('Setting:', !!icons.Setting\\); console.log\\('Tools:', !!icons.Tools\\); console.log\\('SetUp:', !!icons.SetUp\\); console.log\\('Available S icons:', Object.keys\\(icons\\).filter\\(k => k.startsWith\\('S'\\)\\).join\\(', '\\)\\);\")",
+      "Bash(node -e \"const icons = require\\('@element-plus/icons-vue'\\); console.log\\('InfoFilled:', !!icons.InfoFilled\\); console.log\\('Available I icons:', Object.keys\\(icons\\).filter\\(k => k.startsWith\\('Info'\\)\\).join\\(', '\\)\\);\")",
+      "Bash(node -e \"const pkg = require\\('./package.json'\\); console.log\\(Object.keys\\(pkg.dependencies\\).filter\\(k => k.includes\\('element'\\)\\).join\\(', '\\)\\);\")",
+      "Bash(node -e \"const icons = require\\('@element-plus/icons-vue'\\); console.log\\('SetUp:', !!icons.SetUp\\); console.log\\('SetUp:', !!icons.SetUp\\); console.log\\('Available Setup icons:', Object.keys\\(icons\\).filter\\(k => k.toLowerCase\\(\\) === 'setup'\\).join\\(', '\\)\\);\")",
+      "Bash(node -e \"const { menuGroups } = require\\('./src/router/index.ts'\\); console.log\\(JSON.stringify\\(menuGroups.map\\(g => \\({ id: g.id, icon: g.icon }\\)\\), null, 2\\)\\);\")",
+      "Bash(node -e \"const icons = require\\('@element-plus/icons-vue'\\); const keys = Object.keys\\(icons\\).filter\\(k => k.toLowerCase\\(\\) === 'setup'\\); console.log\\('Exact matches:', keys\\);\")",
+      "Bash(powershell -Command \"Select-String -Path 'src\\\\router\\\\index.ts' -Pattern 'SetUp' -CaseSensitive\")",
+      "Bash(powershell -Command \"\\(Get-Content 'src\\\\router\\\\index.ts'\\)[145]\")",
+      "Bash(powershell -Command \"Get-Content 'src\\\\router\\\\index.ts' | Select-String -Pattern 'SetUp' -CaseSensitive\")",
+      "Bash(powershell -Command \"Write-Host 'router/index.ts:'; \\(Get-Content 'src\\\\router\\\\index.ts' -Raw\\) | Select-String 'SetUp'; Write-Host 'NavMenu.vue:'; \\(Get-Content 'src\\\\components\\\\layout\\\\NavMenu.vue' -Raw\\) | Select-String 'SetUp'\")",
+      "Bash(node -e ':*)",
+      "Bash(npm run:*)",
+      "Bash(node -e \"const icons = require\\('@element-plus/icons-vue'\\); console.log\\('Setting:', !!icons.Setting\\); console.log\\('Tools:', !!icons.Tools\\);\")"
+    ]
+  }
+}

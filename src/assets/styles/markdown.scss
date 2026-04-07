@@ -1,0 +1,56 @@
+@import 'highlight.js/styles/github-dark.css';
+
+.markdown-body {
+  color: #e2e8f0;
+
+  p,
+  ul,
+  ol,
+  pre,
+  blockquote,
+  h1,
+  h2,
+  h3 {
+    margin: 0 0 12px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: #f8fafc;
+  }
+
+  ul,
+  ol {
+    padding-left: 20px;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 14px 16px;
+    border: 1px solid rgb(148 163 184 / 0.16);
+    border-radius: 14px;
+    background: #020617;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    font-size: 13px;
+  }
+
+  :not(pre) > code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgb(30 41 59 / 90%);
+  }
+
+  blockquote {
+    padding-left: 12px;
+    border-left: 3px solid #38bdf8;
+    color: #cbd5e1;
+  }
+
+  a {
+    color: #38bdf8;
+  }
+}

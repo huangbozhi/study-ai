@@ -1,0 +1,575 @@
+// ======================== SSE Chat 科技感样式 ========================
+// 设计理念：深色渐变 + 玻璃拟态 + 霓虹光效 + CSS3 动效
+
+// === 变量 ===
+$sse-bg-primary: #0a0a1a;
+$sse-bg-secondary: #12122a;
+$sse-accent-cyan: #00d4ff;
+$sse-accent-purple: #8b5cf6;
+$sse-accent-pink: #ec4899;
+$sse-text-primary: #f0f4f8;
+$sse-text-secondary: #94a3b8;
+$sse-glass-bg: rgba(255, 255, 255, 0.03);
+$sse-glass-border: rgba(255, 255, 255, 0.08);
+
+// === 动画关键帧 ===
+@keyframes sse-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba($sse-accent-cyan, 0.3),
+                0 0 40px rgba($sse-accent-cyan, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba($sse-accent-cyan, 0.5),
+                0 0 60px rgba($sse-accent-cyan, 0.2);
+  }
+}
+
+@keyframes sse-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes sse-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sse-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sse-typing-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes sse-gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes sse-border-glow {
+  0%, 100% {
+    border-color: rgba($sse-accent-cyan, 0.3);
+  }
+  50% {
+    border-color: rgba($sse-accent-purple, 0.5);
+  }
+}
+
+@keyframes sse-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+// ======================== SseChatView 主容器 ========================
+.sse-chat-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at top left, rgba($sse-accent-cyan, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba($sse-accent-purple, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, $sse-bg-primary 0%, $sse-bg-secondary 100%);
+  position: relative;
+
+  // 网格背景
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+}
+
+// ======================== Header ========================
+.sse-chat-view__header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px;
+  background: $sse-glass-bg;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid $sse-glass-border;
+  position: relative;
+  z-index: 10;
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 600;
+    background: linear-gradient(135deg, $sse-accent-cyan, $sse-accent-purple);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  p {
+    margin: 0;
+    color: $sse-text-secondary;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+}
+
+.sse-chat-view__header-actions {
+  display: flex;
+  gap: 10px;
+
+  .el-button {
+    border-radius: 10px;
+    border-color: $sse-glass-border;
+    background: rgba($sse-accent-cyan, 0.1);
+    color: $sse-accent-cyan;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba($sse-accent-cyan, 0.2);
+      border-color: $sse-accent-cyan;
+      box-shadow: 0 0 20px rgba($sse-accent-cyan, 0.3);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ======================== Config Panel ========================
+.sse-chat-view__config {
+  flex-shrink: 0;
+  padding: 20px 28px;
+  background: rgba($sse-accent-purple, 0.05);
+  border-bottom: 1px solid $sse-glass-border;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  animation: sse-slide-in-left 0.3s ease;
+}
+
+.sse-chat-view__config-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-size: 13px;
+    color: $sse-text-secondary;
+    font-weight: 500;
+  }
+
+  .el-input {
+    --el-input-bg-color: rgba(0, 0, 0, 0.3);
+    --el-input-border-color: #{$sse-glass-border};
+    --el-input-text-color: #{$sse-text-primary};
+    --el-input-placeholder-color: #{$sse-text-secondary};
+  }
+
+  .el-slider {
+    --el-slider-main-bg-color: #{$sse-accent-cyan};
+    --el-slider-runway-bg-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+// ======================== Body (Message List) ========================
+.sse-chat-view__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 28px;
+  position: relative;
+  z-index: 1;
+
+  // 自定义滚动条
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba($sse-accent-cyan, 0.3);
+    border-radius: 3px;
+
+    &:hover {
+      background: rgba($sse-accent-cyan, 0.5);
+    }
+  }
+}
+
+// ======================== Footer ========================
+.sse-chat-view__footer {
+  flex-shrink: 0;
+  padding: 16px 28px 20px;
+  position: relative;
+  z-index: 10;
+}
+
+// ======================== SseMessageList ========================
+.sse-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// ======================== SseMessageBubble ========================
+.sse-message-bubble {
+  max-width: 85%;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: $sse-glass-bg;
+  backdrop-filter: blur(16px);
+  border: 1px solid $sse-glass-border;
+  position: relative;
+  transition: all 0.3s ease;
+
+  // 用户消息
+  &.sse-message-bubble--user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, rgba($sse-accent-purple, 0.15), rgba($sse-accent-pink, 0.1));
+    border-color: rgba($sse-accent-purple, 0.3);
+    animation: sse-slide-in-right 0.4s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(135deg, $sse-accent-purple, $sse-accent-pink);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.5;
+    }
+  }
+
+  // AI 消息
+  &.sse-message-bubble--assistant {
+    align-self: flex-start;
+    animation: sse-slide-in-left 0.4s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(135deg, $sse-accent-cyan, $sse-accent-purple);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.4;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba($sse-accent-cyan, 0.15);
+    }
+  }
+
+  // 流式输出状态（使用伪元素代替 box-shadow 动画）
+  &.sse-message-bubble--streaming {
+    &::after {
+      content: '▊';
+      display: inline-block;
+      margin-left: 2px;
+      color: $sse-accent-cyan;
+      animation: sse-typing-cursor 0.8s infinite;
+    }
+  }
+}
+
+.sse-message-bubble__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+
+  span {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: $sse-accent-cyan;
+  }
+
+  time {
+    font-size: 11px;
+    color: $sse-text-secondary;
+  }
+}
+
+.sse-message-bubble__body {
+  color: $sse-text-primary;
+  font-size: 14px;
+  line-height: 1.7;
+
+  p {
+    margin: 0;
+  }
+}
+
+// 结构化输出样式
+.sse-message-bubble__summary {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: rgba($sse-accent-cyan, 0.08);
+  border-left: 3px solid $sse-accent-cyan;
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+
+  strong {
+    color: $sse-accent-cyan;
+  }
+}
+
+.sse-message-bubble__suggestions {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid $sse-glass-border;
+
+  strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: $sse-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .el-tag {
+    margin-right: 8px;
+    margin-bottom: 8px;
+    border-radius: 20px;
+    background: rgba($sse-accent-purple, 0.15);
+    border-color: rgba($sse-accent-purple, 0.3);
+    color: lighten($sse-accent-purple, 10%);
+  }
+}
+
+.sse-message-bubble__citations {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid $sse-glass-border;
+
+  strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: $sse-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.sse-message-bubble__citation {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  background: rgba($sse-accent-cyan, 0.1);
+  border-radius: 12px;
+  font-size: 12px;
+  color: $sse-text-secondary;
+}
+
+.sse-message-bubble__error {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(#ef4444, 0.1);
+  border-left: 3px solid #ef4444;
+  border-radius: 0 8px 8px 0;
+  color: #f87171;
+  font-size: 13px;
+}
+
+.sse-message-bubble__footer {
+  margin-top: 12px;
+
+  .el-button {
+    font-size: 12px;
+    color: $sse-accent-cyan;
+
+    &:hover {
+      color: lighten($sse-accent-cyan, 10%);
+    }
+  }
+}
+
+// ======================== SseChatInput ========================
+.sse-chat-input {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid $sse-glass-border;
+  border-radius: 20px;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  // 聚焦时边框高亮（使用 transition 而非 animation）
+  &:focus-within {
+    border-color: rgba($sse-accent-cyan, 0.5);
+    box-shadow: 0 0 20px rgba($sse-accent-cyan, 0.12);
+  }
+
+  .el-textarea {
+    --el-input-bg-color: transparent;
+    --el-input-border-color: transparent;
+    --el-input-text-color: #{$sse-text-primary};
+    --el-input-placeholder-color: #{$sse-text-secondary};
+
+    .el-textarea__inner {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1.6;
+
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+}
+
+.sse-chat-input__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  span {
+    font-size: 12px;
+    color: $sse-text-secondary;
+    letter-spacing: 0.3px;
+  }
+
+  .el-button {
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    // 发送按钮
+    &.el-button--primary {
+      background: linear-gradient(135deg, $sse-accent-cyan, $sse-accent-purple);
+      border: none;
+      color: #fff;
+      padding: 10px 24px;
+
+      &:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba($sse-accent-cyan, 0.4);
+      }
+
+      &:disabled {
+        background: rgba($sse-text-secondary, 0.3);
+        cursor: not-allowed;
+      }
+    }
+
+    // 停止按钮
+    &.el-button--danger {
+      background: rgba(#ef4444, 0.15);
+      border-color: rgba(#ef4444, 0.4);
+      color: #f87171;
+
+      &:hover {
+        background: rgba(#ef4444, 0.25);
+        border-color: #ef4444;
+        box-shadow: 0 4px 16px rgba(#ef4444, 0.3);
+      }
+    }
+  }
+}
+
+// ======================== 响应式 ========================
+@media (max-width: 768px) {
+  .sse-chat-view__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sse-chat-view__header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .sse-chat-view__config {
+    grid-template-columns: 1fr;
+  }
+
+  .sse-message-bubble {
+    max-width: 95%;
+  }
+}
+
+// ======================== Vue Transition 动画 ========================
+
+// slide-down 动画（配置面板展开/收起）
+.slide-down-enter-active,
+.slide-down-leave-active {
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.slide-down-enter-from,
+.slide-down-leave-to {
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  transform: translateY(-10px);
+}
+
+.slide-down-enter-to,
+.slide-down-leave-from {
+  opacity: 1;
+  max-height: 300px;
+}
+
+// fade 动画
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+// message-enter 动画（消息出现）
+.message-enter-active {
+  animation: sse-slide-in-left 0.4s ease;
+}
+
+.message-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
