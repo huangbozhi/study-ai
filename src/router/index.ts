@@ -66,6 +66,16 @@ export const routes: RouteRecordRaw[] = [
           group: 'rag',
         },
       },
+      {
+        path: 'rag/chat',
+        name: 'rag-chat',
+        component: () => import('@/views/rag/RagChatView.vue'),
+        meta: {
+          title: 'RAG 问答',
+          icon: 'ChatDotRound',
+          group: 'rag',
+        },
+      },
       // ========== MCP-SKILL ==========
       {
         path: 'mcp',
@@ -137,7 +147,10 @@ export const menuGroups: MenuGroup[] = [
     id: 'rag',
     title: 'RAG',
     icon: 'Collection',
-    children: [{ path: '/rag', title: 'RAG 简介', icon: 'InfoFilled' }],
+    children: [
+      { path: '/rag', title: 'RAG 简介', icon: 'InfoFilled' },
+      { path: '/rag/chat', title: 'RAG 问答', icon: 'ChatDotRound' },
+    ],
   },
   {
     id: 'mcp',

@@ -11,18 +11,6 @@ import {
   Collection,
 } from '@element-plus/icons-vue'
 
-// 预注册图标组件（使用 markRaw 避免响应式追踪）
-const iconMap = markRaw<Record<string, any>>({
-  UserFilled,
-  Refresh,
-  Share,
-  Timer,
-  RefreshRight,
-  List,
-  User,
-  Collection,
-})
-
 // 预处理数据，直接存储图标组件引用
 const features = markRaw([
   {

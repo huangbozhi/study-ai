@@ -125,7 +125,7 @@ watch(loading, async (isLoading, wasLoading) => {
             :min="0"
             :max="2"
             :step="0.1"
-            @update:model-value="sseStore.updateApiConfig({ temperature: $event })"
+            @update:model-value="(v: number | number[]) => sseStore.updateApiConfig({ temperature: Array.isArray(v) ? v[0] : v })"
           />
         </div>
       </div>

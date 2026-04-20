@@ -1,0 +1,369 @@
+// ======================== RAG Chat 专用样式 ========================
+// 复用 SSE Chat 变量，只添加 RAG 特有样式
+
+// === 复用 SSE 变量 ===
+$rag-accent-green: #10b981;
+$rag-glass-bg: rgba(255, 255, 255, 0.03);
+$rag-glass-border: rgba(255, 255, 255, 0.08);
+$rag-text-primary: #f0f4f8;
+$rag-text-secondary: #94a3b8;
+
+// ======================== RAG 主布局 ========================
+.rag-chat-view {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+// ======================== 左侧会话列表（与 nav-menu 风格统一）========================
+.rag-session-list {
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  flex-shrink: 0;
+  border-right: 1px solid rgb(148 163 184 / 18%);
+  background: rgb(15 23 42 / 85%);
+  padding: 16px 0;
+  overflow: hidden;
+}
+
+.rag-session-list__header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 12px;
+  margin: 0 8px;
+  border-bottom: 1px solid rgb(148 163 184 / 12%);
+  margin-bottom: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+
+  .el-button {
+    --el-button-bg-color: rgb(148 163 184 / 10%);
+    --el-button-border-color: transparent;
+    --el-button-text-color: #94a3b8;
+    border-radius: 8px;
+    font-size: 12px;
+    padding: 6px 10px;
+    height: auto;
+
+    &:hover {
+      --el-button-bg-color: rgb(148 163 184 / 15%);
+      --el-button-text-color: #e2e8f0;
+    }
+  }
+}
+
+.rag-session-list__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  // 自定义滚动条（与 nav-menu 统一）
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgb(148 163 184 / 20%);
+    border-radius: 2px;
+
+    &:hover {
+      background: rgb(148 163 184 / 35%);
+    }
+  }
+}
+
+// 会话项（与 nav-menu__item 风格统一）
+.rag-session-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: rgb(148 163 184 / 10%);
+    color: #e2e8f0;
+
+    .rag-session-list__item-delete {
+      opacity: 1;
+    }
+  }
+
+  &--active {
+    background: rgba(0, 212, 255, 0.12);
+    color: #00d4ff;
+
+    .rag-session-list__item-title {
+      color: #00d4ff;
+    }
+
+    .rag-session-list__item-meta {
+      color: rgba(0, 212, 255, 0.7);
+    }
+  }
+}
+
+.rag-session-list__item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.rag-session-list__item-title {
+  font-size: 13px;
+  font-weight: 400;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+.rag-session-list__item-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.rag-session-list__item-delete {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  color: #64748b !important;
+  padding: 4px;
+  margin-left: 4px;
+
+  &:hover {
+    color: #f87171 !important;
+  }
+}
+
+.rag-session-list__empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.rag-session-list__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+// ======================== 右侧主区域 ========================
+.rag-chat-view__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+
+  // 网格背景
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+}
+
+// ======================== RAG 消息气泡特有样式 ========================
+
+// 检索中状态（RAG 特有）
+.sse-message-bubble--retrieving {
+  &::after {
+    content: '检索知识库...';
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 12px;
+    color: $rag-accent-green;
+    animation: sse-typing-cursor 0.8s infinite;
+  }
+}
+
+// 摘要区域（RAG 特有）
+.sse-message-bubble__summary {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: rgba($rag-accent-green, 0.06);
+  border-left: 3px solid $rag-accent-green;
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+
+  strong {
+    color: $rag-accent-green;
+  }
+}
+
+// 引用来源列表（RAG 特有）
+.sse-message-bubble__citations {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba($rag-accent-green, 0.2);
+
+  > strong {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: $rag-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.sse-message-bubble__citation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sse-message-bubble__citation-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba($rag-accent-green, 0.05);
+  border: 1px solid rgba($rag-accent-green, 0.12);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba($rag-accent-green, 0.08);
+    border-color: rgba($rag-accent-green, 0.25);
+    transform: translateX(4px);
+  }
+}
+
+.sse-message-bubble__citation-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, $rag-accent-green, #00d4ff);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  color: #020617;
+}
+
+.sse-message-bubble__citation-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sse-message-bubble__citation-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: $rag-text-primary;
+  margin-bottom: 2px;
+}
+
+.sse-message-bubble__citation-source {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.sse-message-bubble__citation-snippet {
+  font-size: 12px;
+  color: $rag-text-secondary;
+  margin-top: 6px;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.sse-message-bubble__citation-score {
+  margin-top: 4px;
+  font-size: 11px;
+  color: $rag-accent-green;
+}
+
+// 检索信息标签（RAG 特有）
+.sse-message-bubble__retrieval-info {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  .el-tag {
+    --el-tag-bg-color: rgba($rag-accent-green, 0.1);
+    --el-tag-border-color: rgba($rag-accent-green, 0.2);
+    --el-tag-text-color: $rag-accent-green;
+  }
+}
+
+// 置信度进度条（RAG 特有）
+.sse-message-bubble__confidence {
+  margin-top: 12px;
+
+  .el-progress {
+    --el-progress-default-color: #{$rag-accent-green};
+  }
+}
+
+// 建议追问
+.sse-message-bubble__suggestions {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: $rag-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.sse-message-bubble__tag {
+  margin-right: 8px;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  background: rgba(139, 92, 246, 0.15);
+  border-color: rgba(139, 92, 246, 0.3);
+  color: #a78bfa;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(139, 92, 246, 0.25);
+    border-color: rgba(139, 92, 246, 0.5);
+  }
+}
+
+// ======================== 响应式 ========================
+@media (max-width: 768px) {
+  .rag-session-list {
+    display: none;
+  }
+}

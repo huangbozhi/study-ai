@@ -62,7 +62,7 @@ const quickLinks = [
 ]
 
 function handleLoginClick() {
-  userStore.openLoginDialog()
+  router.push('/login')
 }
 
 function navigateTo(path: string) {
